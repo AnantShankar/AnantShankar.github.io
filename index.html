@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anant Shankar portfolio</title>
+<meta name="claude:search" content="A one-page portfolio website for a graduate data scientist and data analyst, written for recruiters. It shows a profile, skills, machine learning projects linked to GitHub, work experience, education, certifications and contact links, with a CV download. It has an instrument-style look with an animated anomaly detection chart in the hero, like a developer portfolio or personal resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1c1d20);--ink:light-dark(#111214,#ececee);
+--mute:light-dark(#555a62,#a3a7ae);--line:light-dark(#cfd1d5,#2c2e33);--acc:#ff4f00;--acc2:light-dark(#c73d00,#ff7a3d);
+--hero:#0f1012;--heroink:#ececee;--grid:#24262b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 12px;max-width:68ch}
+.mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--heroink);border-bottom:1px solid var(--grid)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+nav b{font-family:"Geist Mono",monospace;font-weight:500;white-space:nowrap}
+nav b i{color:var(--acc);font-style:normal}
+nav .scroll{display:flex;gap:4px;margin-left:auto}
+nav .scroll a{text-decoration:none;color:#b9bcc2;padding:10px 10px;border-radius:6px;font-size:15px;white-space:nowrap}
+nav .scroll a:hover,nav .scroll a:focus-visible{color:#fff;background:#1f2125}
+
+/* hero */
+header{background:var(--hero);color:var(--heroink)}
+header .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+header .tag{color:var(--acc);font-family:"Geist Mono",monospace;font-size:15px;margin-bottom:14px}
+header h1{font-size:clamp(40px,6vw,64px)}
+header .role{font-size:clamp(18px,2vw,22px);color:#c9ccd2;margin:14px 0 18px}
+header p{color:#b9bcc2}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:500;border:1px solid #3a3d43;color:#fff;background:#1a1b1e}
+.btn:hover{border-color:#6b6f77}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#111}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.loc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:#9a9ea6}
+.loc span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:middle}
+
+.scope{background:#141518;border:1px solid var(--grid);border-radius:14px;padding:16px 16px 10px;box-shadow:0 30px 60px -30px #000}
+.scope .read{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-family:"Geist Mono",monospace;font-size:13px;color:#9a9ea6;margin-bottom:8px}
+.scope .read strong{color:#fff;font-weight:500;font-size:15px}
+.scope .read em{color:var(--acc);font-style:normal}
+#chart{display:block;width:100%;height:clamp(220px,28vw,330px)}
+.scope small{display:block;color:#7d818a;font-size:13px;margin-top:4px}
+
+/* stats strip */
+.strip{background:var(--acc);color:#111}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.strip div b{display:block;font-size:clamp(26px,3.4vw,40px);line-height:1.1}
+.strip div span{font-size:15px}
+.strip.band{padding-block:26px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,56px)}
+.about p{font-size:17px}
+.facts{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.facts dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;font-size:15px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.sk h3{margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+.chips span.k{border-color:var(--acc);color:var(--acc2)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.pj{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.pj .kind{font-size:14px;color:var(--mute);margin-bottom:6px}
+.pj h3{margin-bottom:10px}
+.pj ul{margin:0 0 14px;padding-left:18px}
+.pj li{margin-bottom:6px}
+.pj .chips{margin-top:auto;margin-bottom:14px}
+.pj .links{display:flex;flex-wrap:wrap;gap:8px}
+.pj .links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;font-weight:500;border:1px solid var(--ink)}
+.pj .links a:hover{background:var(--ink);color:var(--bg)}
+.pj .links svg{width:18px;height:18px;fill:currentColor}
+.pj .note{font-size:14px;color:var(--mute);margin:0}
+.pj.feat{border-color:var(--acc)}
+
+/* timeline */
+.tl{display:grid;gap:0}
+.row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .when{font-family:"Geist Mono",monospace;font-size:14px;color:var(--acc2);padding-top:3px}
+.row .org{color:var(--mute);margin:4px 0 10px}
+.row ul{margin:0;padding-left:18px}
+.row li{margin-bottom:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.certs{display:grid;gap:10px}
+.cert{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.cert span{color:var(--mute);font-size:14px}
+.langs{display:grid;gap:12px;margin-top:8px}
+.lang{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+
+/* contact */
+footer{background:var(--hero);color:var(--heroink)}
+footer h2{font-size:clamp(32px,5vw,52px)}
+footer p{color:#b9bcc2;font-size:17px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:26px}
+.contact a{display:block;text-decoration:none;background:#17181b;border:1px solid var(--grid);border-radius:12px;padding:18px}
+.contact a:hover{border-color:var(--acc)}
+.contact span{display:block;font-size:14px;color:#8d919a}
+.contact strong{display:block;font-weight:500;overflow-wrap:anywhere;margin-top:4px}
+.fine{margin-top:40px;padding-top:18px;border-top:1px solid var(--grid);font-size:13px;color:#7d818a;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+@media(max-width:900px){
+ header .wrap,.about,.cols{grid-template-columns:minmax(0,1fr)}
+ nav .scroll{display:none}
+ .strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.lang{grid-template-columns:90px minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+ <div class="wrap">
+  <b>anant<i>.</i>shankar</b>
+  <div class="scroll">
+   <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+
+<header class="band">
+ <div class="wrap">
+  <div>
+   <div class="tag">Data Scientist · Data Analyst · ML Engineer</div>
+   <h1>Anant Shankar</h1>
+   <div class="role">MSc student at Aston University, building machine learning models, data pipelines and dashboards in Python and SQL.</div>
+   <p>Open to graduate and junior Data Scientist, Data Analyst and ML Engineer roles across the UK.</p>
+   <div class="cta">
+    <a class="btn pri" href="Anant_Shankar_CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5z"/></svg>Download CV</a>
+    <a class="btn" href="https://www.linkedin.com/in/anant-shankar822" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>LinkedIn</a>
+    <a class="btn" href="https://github.com/AnantShankar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>GitHub</a>
+   </div>
+   <div class="loc"><span>London, UK</span><span>Python · SQL · ML</span></div>
+  </div>
+  <figure class="scope" style="margin:0">
+   <div class="read"><span>anomaly_detector.py</span><span>z = (x − μ) / σ &nbsp;·&nbsp; flag |z| &gt; <strong>2.0</strong></span><span><em id="cnt">0</em> anomalies flagged</span></div>
+   <svg id="chart" role="img" aria-label="Line chart of a daily temperature signal with a shaded normal band and orange points marking readings outside two standard deviations"></svg>
+   <small>Illustration of the Z-score method from the Local Weather Anomaly Detector project, drawn on a synthetic signal.</small>
+  </figure>
+ </div>
+</header>
+
+<section class="strip band" aria-label="At a glance">
+ <div class="wrap">
+  <div><b>MSc</b><span>Aston University, 2026 to present</span></div>
+  <div><b>8.29/10</b><span>MCA CGPA, BMSIT&amp;M Bangalore</span></div>
+  <div><b>6 projects</b><span>ML, deep learning, analytics</span></div>
+  <div><b>4 certificates</b><span>SQL, Python, Data Analyst, AI &amp; DS</span></div>
+ </div>
+</section>
+
+<section id="about" class="band">
+ <div class="wrap about">
+  <div>
+   <h2>Turning data into decisions</h2>
+   <p>I'm an MSc student at Aston University with a Master of Computer Applications and hands-on experience building machine learning models, data pipelines and interactive dashboards in Python and SQL.</p>
+   <p>My work covers the full workflow: data cleaning, feature engineering, statistical analysis, predictive modelling and visualisation. I've applied it in an industry internship and in end-to-end projects spanning classification, clustering, regression, deep learning (CNN) and anomaly detection.</p>
+   <p>I care about explaining results clearly so they support data-driven decisions, and I'm looking for graduate and junior roles in Data Science, Data Analytics or ML Engineering in the UK.</p>
+  </div>
+  <aside class="facts" aria-label="Quick facts">
+   <dl>
+    <dt>Based in</dt><dd>London, UK</dd>
+    <dt>Studying</dt><dd>MSc, Aston University</dd>
+    <dt>Target roles</dt><dd>Data Scientist, Data Analyst, ML Engineer</dd>
+    <dt>Core stack</dt><dd>Python, SQL, Pandas, NumPy, scikit-learn, Streamlit</dd>
+    <dt>Languages</dt><dd>English (fluent), Hindi (native), Japanese (basic)</dd>
+   </dl>
+  </aside>
+ </div>
+</section>
+
+<section id="skills" class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills" id="skl"></div>
+ </div>
+</section>
+
+<section id="projects" class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Projects</h2>
+  <div class="projects" id="pjs"></div>
+ </div>
+</section>
+
+<section id="experience" class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Experience</h2>
+  <div class="tl">
+   <div class="row">
+    <div class="when">Sep 2023 – Nov 2023</div>
+    <div>
+     <h3>Data Analyst Intern</h3>
+     <div class="org">Exposys Data Labs</div>
+     <ul>
+      <li>Developed a machine learning model in Python to predict company profit from key business metrics.</li>
+      <li>Applied correlation analysis and ML algorithms to identify the factors driving profitability, evaluated model accuracy, and surfaced growth opportunities to support strategic decision-making.</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="education" class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Education</h2>
+  <div class="tl" id="edu"></div>
+  <div class="cols" style="margin-top:48px">
+   <div>
+    <h3 style="margin-bottom:16px">Certifications</h3>
+    <div class="certs" id="crt"></div>
+   </div>
+   <div>
+    <h3 style="margin-bottom:16px">Languages</h3>
+    <div class="langs" id="lng"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer id="contact" class="band">
+ <div class="wrap">
+  <h2>Let's talk data</h2>
+  <p>I'm available for graduate and junior roles in the UK. The quickest way to reach me is email or LinkedIn.</p>
+  <div class="contact">
+   <a href="mailto:AnantShankar.uk@gmail.com"><span>Email</span><strong>AnantShankar.uk@gmail.com</strong></a>
+   <a href="https://www.linkedin.com/in/anant-shankar822" target="_blank" rel="noopener"><span>LinkedIn</span><strong>linkedin.com/in/anant-shankar822</strong></a>
+   <a href="https://github.com/AnantShankar" target="_blank" rel="noopener"><span>GitHub</span><strong>github.com/AnantShankar</strong></a>
+   <a href="Anant_Shankar_CV.pdf" target="_blank" rel="noopener"><span>CV</span><strong>Anant_Shankar_CV.pdf</strong></a>
+  </div>
+  <div class="fine"><span>© 2026 Anant Shankar</span><span>London, UK</span></div>
+ </div>
+</footer>
+
+<script>
+{
+const gh='https://github.com/AnantShankar/';
+const ico='<svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>';
+
+const skills=[
+ ['Programming',['Python','SQL','Java'],['Python','SQL']],
+ ['Data analysis & visualisation',['Pandas','NumPy','scikit-learn','Streamlit','Matplotlib','Seaborn','EDA','Time-series analysis','Heatmaps','Dashboards'],['Pandas','EDA']],
+ ['Machine learning & AI',['Supervised learning','Unsupervised learning','Random Forest','Logistic Regression','K-Means','Regression','CNN','PCA','Feature engineering','Model evaluation','Anomaly detection','Z-score methods','Chatbots'],['Random Forest','Feature engineering','Model evaluation']],
+ ['Tools & engineering',['Selenium','Software testing','Database management','Android Studio','Mobile app development','Git & GitHub','PyCharm'],[]],
+ ['Professional',['Communication','Teamwork','Presentation','Stakeholder management','Relationship management'],[]]
+];
+document.getElementById('skl').innerHTML=skills.map(([t,l,k])=>`<div class="sk"><h3>${t}</h3><div class="chips">${l.map(s=>`<span${k.includes(s)?' class="k"':''}>${s}</span>`).join('')}</div></div>`).join('');
+
+const projects=[
+ {t:'Local Weather Anomaly Detector',k:'Statistics · Dashboard',f:1,
+  b:['Analysed historical daily weather data to detect heatwaves, cold snaps and temperature streaks using monthly normals and Z-scores.','Built a data processing pipeline plus an interactive Streamlit app to filter by year, month and day, with time-series plots, monthly averages, boxplots and heatmaps.'],
+  s:['Python','Pandas','NumPy','Streamlit','Seaborn'],r:'Python-MachineLearning-Projects'},
+ {t:'Churn Prediction ML Pipeline',k:'Classification',f:1,
+  b:['End-to-end pipeline with EDA, a correlation heatmap, stratified splitting, feature scaling and PCA dimensionality reduction.','Compares a Logistic Regression baseline with a Random Forest, using confusion matrices, a joint ROC/AUC curve and feature-importance rankings.'],
+  s:['Python','scikit-learn','Random Forest','PCA'],r:'MachineLearning'},
+ {t:'Online Shoppers Purchasing Intention',k:'Classification · Clustering',
+  b:['End-to-end ML pipeline combining regression, clustering and classification to analyse user behaviour and predict purchase intent.','Preprocessing and feature engineering, with Random Forest, Logistic Regression and K-Means; used behavioural patterns to improve accuracy.'],
+  s:['Python','Random Forest','Logistic Regression','K-Means']},
+ {t:'Dog Breed Classifier',k:'Deep learning',
+  b:['Built and trained a Convolutional Neural Network on a dog image dataset.','Deployed it in a web app where users upload a photo and get a breed prediction with descriptive information.'],
+  s:['Deep learning','CNN','Web app']},
+ {t:'Mental Health Support Chatbot',k:'Conversational AI',
+  b:['Chatbot offering tailored coping strategies for users experiencing anxiety or depression.','Refers users to professional doctors when further help is needed.'],
+  s:['Conversational AI','Chatbot']},
+ {t:'Selenium Test Automation',k:'Software testing',
+  b:['Python automation scripts covering logins and title checks, locators, CSS selectors and XPath axes.','Handles checkboxes, drop-downs and detection of broken links.'],
+  s:['Python','Selenium','Testing'],r:'Selenium_basics'}
+];
+document.getElementById('pjs').innerHTML=projects.map(p=>`<article class="pj${p.f?' feat':''}"><div class="kind">${p.k}</div><h3>${p.t}</h3><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${p.s.map(x=>`<span>${x}</span>`).join('')}</div>${p.r?`<div class="links"><a href="${gh}${p.r}" target="_blank" rel="noopener">${ico}View code on GitHub</a></div>`:`<p class="note">Academic project, code not yet public.</p>`}</article>`).join('');
+
+const edu=[
+ ['2026 – Present','Master of Science (MSc)','Aston University, London, UK','Advanced study in machine learning, data science and applied analytical problem solving.'],
+ ['2022 – 2024','Master of Computer Applications (MCA)','BMS Institute of Technology and Management, Bangalore, India','CGPA 8.29/10. Software development, databases and programming, with practical project work.'],
+ ['2018 – 2021','Bachelor of Business Administration (BBA)','University of Petroleum and Energy Studies, Dehradun, India','Business fundamentals, management principles and organisational operations.']
+];
+document.getElementById('edu').innerHTML=edu.map(([w,t,o,d])=>`<div class="row"><div class="when">${w}</div><div><h3>${t}</h3><div class="org">${o}</div><p>${d}</p></div></div>`).join('');
+
+const certs=[['SQL Certification','Sep 2025'],['Data Analyst','May 2025'],['AI and Data Scientist','May 2025'],['Python','Mar 2025']];
+document.getElementById('crt').innerHTML=certs.map(([n,d])=>`<div class="cert"><strong>${n}</strong><span>OneRoadmap · ${d}</span></div>`).join('');
+
+const langs=[['English','Fluent',90],['Hindi','Native',100],['Japanese','Basic',25]];
+document.getElementById('lng').innerHTML=langs.map(([n,l,v])=>`<div class="lang"><span>${n}</span><div class="bar"><i style="width:${v}%"></i></div><span style="color:var(--mute)">${l}</span></div>`).join('');
+
+/* hero chart: synthetic seasonal signal, Z-score band, flagged points */
+const svg=document.getElementById('chart');
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const N=180,data=[];
+for(let i=0;i<N;i++){let v=12+8*Math.sin(i/N*2*Math.PI-1.4)+(rnd()+rnd()+rnd()-1.5)*2.4;
+ if(i===38)v-=7;if(i===41)v-=5.5;if(i===97)v+=7.5;if(i===99)v+=6;if(i===146)v+=6.5;if(i===163)v-=6.5;data.push(v)}
+const W=21,base=data.map((_,i)=>{const s=data.slice(Math.max(0,i-W),i+W+1);const m=s.reduce((a,b)=>a+b,0)/s.length;const sd=Math.sqrt(s.reduce((a,b)=>a+(b-m)**2,0)/s.length);return[m,sd]});
+const flags=data.map((v,i)=>Math.abs((v-base[i][0])/base[i][1])>2);
+document.getElementById('cnt').textContent=flags.filter(Boolean).length;
+const draw=()=>{
+ const w=svg.clientWidth,h=svg.clientHeight;if(!w)return;
+ const pl=34,pr=10,pt=10,pb=24,lo=-4,hi=30;
+ const x=i=>pl+i/(N-1)*(w-pl-pr),y=v=>pt+(hi-v)/(hi-lo)*(h-pt-pb);
+ let g='';
+ for(let t=0;t<=30;t+=10){g+=`<line x1="${pl}" x2="${w-pr}" y1="${y(t)}" y2="${y(t)}" stroke="#24262b"/><text x="${pl-8}" y="${y(t)+4}" fill="#7d818a" font-size="11" text-anchor="end" font-family="Geist Mono,monospace">${t}°</text>`}
+ ['Jan','Mar','May','Jul','Sep','Nov'].forEach((m,k)=>{g+=`<text x="${x(k*30)}" y="${h-6}" fill="#7d818a" font-size="11" font-family="Geist Mono,monospace">${m}</text>`});
+ const up=base.map(([m,s],i)=>`${x(i)},${y(m+2*s)}`),dn=base.map(([m,s],i)=>`${x(i)},${y(m-2*s)}`).reverse();
+ g+=`<polygon points="${up.concat(dn).join(' ')}" fill="#ff4f00" fill-opacity=".10"/>`;
+ g+=`<polyline points="${base.map(([m],i)=>`${x(i)},${y(m)}`).join(' ')}" fill="none" stroke="#6b6f77" stroke-dasharray="4 4"/>`;
+ g+=`<polyline points="${data.map((v,i)=>`${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="#ececee" stroke-width="1.5" stroke-linejoin="round"/>`;
+ data.forEach((v,i)=>{if(flags[i])g+=`<circle cx="${x(i)}" cy="${y(v)}" r="9" fill="#ff4f00" fill-opacity=".18"/><circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="#ff4f00"/>`});
+ const hw=data.findIndex((v,i)=>flags[i]&&v>base[i][0]),cs=data.findIndex((v,i)=>flags[i]&&v<base[i][0]);
+ if(hw>-1)g+=`<text x="${Math.min(x(hw)+10,w-90)}" y="${y(data[hw])-10}" fill="#ff4f00" font-size="12" font-family="Geist,sans-serif">heatwave</text>`;
+ if(cs>-1)g+=`<text x="${x(cs)+10}" y="${y(data[cs])+16}" fill="#ff4f00" font-size="12" font-family="Geist,sans-serif">cold snap</text>`;
+ g+=`<text x="${w-pr}" y="${y(base[N-12][0]+2*base[N-12][1])-6}" fill="#9a9ea6" font-size="11" text-anchor="end" font-family="Geist,sans-serif">±2σ normal band</text>`;
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+}
+</script>
+</body>
+</html>
