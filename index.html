@@ -332,8 +332,8 @@ const draw=()=>{
  data.forEach((v,i)=>{if(flags[i])g+=`<circle cx="${x(i)}" cy="${y(v)}" r="9" fill="#ff4f00" fill-opacity=".18"/><circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="#ff4f00"/>`});
  const hw=data.findIndex((v,i)=>flags[i]&&v>base[i][0]),cs=data.findIndex((v,i)=>flags[i]&&v<base[i][0]);
  if(hw>-1)g+=`<text x="${Math.min(x(hw)+10,w-90)}" y="${y(data[hw])-10}" fill="#ff4f00" font-size="12" font-family="Geist,sans-serif">heatwave</text>`;
- if(cs>-1)g+=`<text x="${x(cs)+10}" y="${y(data[cs])+16}" fill="#ff4f00" font-size="12" font-family="Geist,sans-serif">cold snap</text>`;
- g+=`<text x="${w-pr}" y="${y(base[N-12][0]+2*base[N-12][1])-6}" fill="#9a9ea6" font-size="11" text-anchor="end" font-family="Geist,sans-serif">±2σ normal band</text>`;
+ if(cs>-1){const r=x(cs)>w-90;g+=`<text x="${r?x(cs)-12:x(cs)+10}" y="${y(data[cs])+4}" text-anchor="${r?'end':'start'}" fill="#ff4f00" font-size="12" font-family="Geist,sans-serif">cold snap</text>`}
+ g+=`<text x="${pl+8}" y="${pt+12}" fill="#9a9ea6" font-size="11" font-family="Geist,sans-serif">shaded: ±2σ normal band</text>`;
  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=g;
 };
 const ro=new ResizeObserver(draw);ro.observe(svg);draw();
